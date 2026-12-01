@@ -1,3 +1,4 @@
+from pathlib import Path
 
 import streamlit as st
 import plotly.graph_objects as go
@@ -444,9 +445,9 @@ from ultralytics import YOLO
 @st.cache_resource
 def load_ai_models():
     classifier = tf.keras.models.load_model(
-        "/content/mobilenetv2_best.keras"
+        str(Path(__file__).resolve().parent / "mobilenetv2_best.keras")
     )
-    detector = YOLO("/content/best.pt")
+    detector = YOLO(str(Path(__file__).resolve().parent / "best.pt"))
     return classifier, detector
 
 classifier, detector = load_ai_models()
